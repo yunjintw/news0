@@ -1,0 +1,40 @@
+# Site settings
+title: "新聞聚合"
+description: "多元國際新聞 · 繁體中文"
+url: "https://yunjintw.github.io"
+baseurl: "/news"
+timezone: Asia/Taipei
+
+# Build settings
+markdown: kramdown
+permalink: /:categories/:year/:month/:day/:title/
+
+# Pagination
+paginate: 20
+paginate_path: "/page/:num/"
+
+# Collections for news sources
+collections:
+  sources:
+    output: true
+
+# Default front matter
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: post
+
+# Exclude from build
+exclude:
+  - scripts/
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - .github/
+
+# Plugins
+plugins:
+  - jekyll-paginate
+  - jekyll-sitemap

@@ -1,0 +1,62 @@
+name: Monthly Archive
+
+on:
+  # 每月 1 號凌晨 1 點執行
+  schedule:
+    - cron: '0 1 1 * *'
+
+  # 允許手動觸發
+  workflow_dispatch:
+    inputs:
+      archive_month:
+        description: '要存檔的月份 (格式: YYMM，例如 2512)'
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Calculate archive month
+        id: month
+        run: |
+          if [ -n "${{ github.event.inputs.archive_month }}" ]; then
+            ARCHIVE_MONTH="${{ github.event.inputs.archive_month }}"
+          else
+            # 取得上個月
+            ARCHIVE_MONTH=$(date -d "last month" +%y%m)
+          fi
+          echo "month=${ARCHIVE_MONTH}" >> $GITHUB_OUTPUT
+          echo "Archive month: ${ARCHIVE_MONTH}"
+
+      - name: Run archive script
+        run: |
+          python scripts/archive_monthly.py ${{ steps.month.outputs.month }}
+
+      - name: Configure Git
+        run: |
+          git config user.name "GitHub Actions Bot"
+          git config user.email "actions@github.com"
+
+      - name: Commit and push changes
+        run: |
+          git add -A
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Archive news for ${{ steps.month.outputs.month }}"
+            git push
+          fi

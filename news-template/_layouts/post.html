@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <div class="post-meta">
+      <span class="post-author">{{ page.author }}</span>
+      <span class="post-date">{{ page.date | date: "%Y-%m-%d %H:%M" }}</span>
+      {% if page.from %}
+      <a href="{{ page.from }}" class="post-source" target="_blank" rel="noopener">原文連結</a>
+      {% endif %}
+    </div>
+    {% if page.tags %}
+    <div class="post-tags">
+      {% for tag in page.tags %}
+      <span class="tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </header>
+
+  <div class="post-content">
+    {{ content }}
+  </div>
+</article>

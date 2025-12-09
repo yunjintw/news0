@@ -1,0 +1,163 @@
+# 新聞來源設定
+# lang: zh-TW (繁體), zh-CN (簡體), en, ja, ko, de, fr, etc.
+
+# === 國際媒體 ===
+- id: bbc
+  name: BBC中文
+  rss: https://feedx.net/rss/bbc.xml
+  lang: zh-TW
+  category: international
+
+- id: nyt
+  name: 紐約時報中文
+  rss: https://feedx.net/rss/nytimes.xml
+  lang: zh-TW
+  category: international
+
+- id: dw
+  name: 德國之聲
+  rss: https://feedx.net/rss/dw.xml
+  lang: zh-CN
+  category: international
+
+- id: rfi
+  name: 法國國際廣播
+  rss: https://feedx.net/rss/rfi.xml
+  lang: zh-CN
+  category: international
+
+- id: reuters
+  name: 路透中文
+  rss: https://feedx.net/rss/reuters.xml
+  lang: zh-TW
+  category: international
+
+- id: ft
+  name: 金融時報中文
+  rss: https://feedx.net/rss/ft.xml
+  lang: zh-CN
+  category: international
+
+- id: aj
+  name: 半島電視台
+  rss: https://chinese.aljazeera.net/feed
+  lang: zh-CN
+  category: international
+
+- id: voa
+  name: 美國之音
+  rss: https://www.voacantonese.com/api/zyrtyequqtyq
+  lang: zh-TW
+  category: international
+
+- id: sputnik
+  name: 俄羅斯衛星通訊社
+  rss: https://feedx.net/rss/sputnik.xml
+  lang: zh-CN
+  category: international
+
+- id: rfa
+  name: 自由亞洲電台
+  rss: https://www.rfa.org/cantonese/RSS
+  lang: zh-TW
+  category: international
+
+# === 日韓媒體 ===
+- id: kyodo
+  name: 共同社
+  rss: https://feedx.net/rss/kyodo.xml
+  lang: zh-CN
+  category: asia
+
+- id: asahi
+  name: 朝日新聞
+  rss: https://feedx.net/rss/asahi.xml
+  lang: zh-CN
+  category: asia
+
+- id: nikkei
+  name: 日經中文
+  rss: https://feedx.net/rss/nikkei.xml
+  lang: zh-CN
+  category: asia
+
+- id: chosun
+  name: 朝鮮日報
+  rss: https://feedx.net/rss/chosun.xml
+  lang: zh-CN
+  category: asia
+
+# === 台灣媒體 ===
+- id: cna
+  name: 中央社
+  rss: https://feedx.net/rss/cna.xml
+  lang: zh-TW
+  category: taiwan
+
+- id: cna-politics
+  name: 中央社政治
+  rss: https://feeds.feedburner.com/rsscna/politics
+  lang: zh-TW
+  category: taiwan
+
+- id: cna-intl
+  name: 中央社國際
+  rss: https://feeds.feedburner.com/rsscna/intworld
+  lang: zh-TW
+  category: taiwan
+
+- id: cna-china
+  name: 中央社兩岸
+  rss: https://feeds.feedburner.com/rsscna/mainland
+  lang: zh-TW
+  category: taiwan
+
+- id: cna-finance
+  name: 中央社財經
+  rss: https://feeds.feedburner.com/rsscna/finance
+  lang: zh-TW
+  category: taiwan
+
+- id: cna-tech
+  name: 中央社科技
+  rss: https://feeds.feedburner.com/rsscna/technology
+  lang: zh-TW
+  category: taiwan
+
+- id: cna-society
+  name: 中央社社會
+  rss: https://feeds.feedburner.com/rsscna/social
+  lang: zh-TW
+  category: taiwan
+
+# === 香港媒體 ===
+- id: rthk-local
+  name: RTHK港聞
+  rss: https://rthk.hk/rthk/news/rss/c_expressnews_clocal.xml
+  lang: zh-TW
+  category: hongkong
+
+- id: rthk-intl
+  name: RTHK國際
+  rss: https://rthk.hk/rthk/news/rss/c_expressnews_cinternational.xml
+  lang: zh-TW
+  category: hongkong
+
+- id: rthk-china
+  name: RTHK兩岸
+  rss: https://rthk.hk/rthk/news/rss/c_expressnews_cgreaterchina.xml
+  lang: zh-TW
+  category: hongkong
+
+- id: rthk-finance
+  name: RTHK財經
+  rss: https://rthk.hk/rthk/news/rss/c_expressnews_cfinance.xml
+  lang: zh-TW
+  category: hongkong
+
+# === 新加坡媒體 ===
+- id: zaobao
+  name: 聯合早報
+  rss: https://feedx.net/rss/zaobaotoday.xml
+  lang: zh-CN
+  category: singapore

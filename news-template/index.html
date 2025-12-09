@@ -1,0 +1,38 @@
+---
+layout: default
+title: 首頁
+---
+<h2>最新新聞</h2>
+
+<ul class="post-list">
+  {% for post in paginator.posts %}
+  <li class="post-item">
+    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+    <div class="post-meta">
+      <span class="post-author">{{ post.author }}</span>
+      <span class="post-date">{{ post.date | date: "%Y-%m-%d %H:%M" }}</span>
+      {% if post.from %}
+      <a href="{{ post.from }}" class="post-source" target="_blank">原文</a>
+      {% endif %}
+    </div>
+    {% if post.excerpt %}
+    <p class="post-excerpt">{{ post.excerpt | strip_html | truncate: 150 }}</p>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+
+<!-- Pagination -->
+{% if paginator.total_pages > 1 %}
+<div class="pagination">
+  {% if paginator.previous_page %}
+    <a href="{{ paginator.previous_page_path | relative_url }}">&laquo; 上一頁</a>
+  {% endif %}
+
+  <span>第 {{ paginator.page }} / {{ paginator.total_pages }} 頁</span>
+
+  {% if paginator.next_page %}
+    <a href="{{ paginator.next_page_path | relative_url }}">下一頁 &raquo;</a>
+  {% endif %}
+</div>
+{% endif %}
